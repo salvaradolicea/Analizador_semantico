@@ -317,6 +317,18 @@ public class Parser {
             consumir(TokenType.PAREN_CLOSE, "Falta ')'");
             return nodo;
         }
+        if (t.getTipo() == TokenType.MENOS) {
+            avanzar();
+            Nodo operando = factor();
+            if (!operando.getTipoDato().equals("int")) {
+                throw new RuntimeException("Error SEMÁNTICO en línea " + t.getLinea()
+                        + ": El operador unario '-' solo puede aplicarse a valores tipo 'int'.");
+            }
+            Nodo n = new Nodo("uminus");
+            n.setTipoDato("int");
+            n.agregarHijo(operando);
+            return n;
+        }
 
         throw syntaxErrorFor(t, "Falta operando o expresión inválida");
     }

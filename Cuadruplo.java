@@ -19,4 +19,20 @@ public class Cuadruplo {
                 arg2 == null ? "-" : arg2, 
                 res == null ? "-" : res);
     }
+    public Cuadruplo copiar() {
+        return new Cuadruplo(op, arg1, arg2, res);
+    }
+
+    public String aTresDirecciones() {
+        switch (op) {
+            case "Label":   return res + ":";
+            case "goto":    return "goto " + res;
+            case "ifFalse": return "ifFalse " + arg1 + " goto " + res;
+            case ":=":      return res + " = " + arg1;
+            case "uminus":  return res + " = -" + arg1;
+            case "print":   return "print " + arg1;
+            case "read":    return "read " + res;
+            default:        return res + " = " + arg1 + " " + op + " " + arg2;
+        }
+    }
 }

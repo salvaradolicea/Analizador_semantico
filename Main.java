@@ -52,11 +52,37 @@ public class Main {
                 System.out.println("Análisis completado. Iniciando programa...\n");
                 
                 // --- INTEGRACIÓN DE CÓDIGO INTERMEDIO ---
+               // --- CÓDIGO INTERMEDIO ORIGINAL ---
                 GeneradorCodigoIntermedio generador = new GeneradorCodigoIntermedio();
                 generador.generar(arbol);
-                
-                generador.imprimirCodigoTresDirecciones();
-                generador.imprimirCuadruplos();
+                List<Cuadruplo> cuadOriginales = generador.getCuadruplos();
+
+                GeneradorCodigoIntermedio.imprimirCodigoTresDirecciones("CÓDIGO DE TRES DIRECCIONES (ORIGINAL)", cuadOriginales);
+                GeneradorCodigoIntermedio.imprimirCuadruplos("CUÁDRUPLOS (ORIGINAL)", cuadOriginales);
+
+                GrafoFlujo cfgOriginal = new GrafoFlujo(cuadOriginales);
+                cfgOriginal.imprimirGrafo("GRAFO DE FLUJO (ORIGINAL)");
+
+                // --- OPTIMIZACIÓN DE CÓDIGO ---
+                Optimizador optimizador = new Optimizador();
+                List<Cuadruplo> cuadOptimizados = optimizador.optimizar(cuadOriginales);
+
+                GeneradorCodigoIntermedio.imprimirCodigoTresDirecciones("CÓDIGO DE TRES DIRECCIONES (OPTIMIZADO)", cuadOptimizados);
+                GeneradorCodigoIntermedio.imprimirCuadruplos("CUÁDRUPLOS (OPTIMIZADO)", cuadOptimizados);
+
+                GrafoFlujo cfgOptimizado = new GrafoFlujo(cuadOptimizados);
+                cfgOptimizado.imprimirGrafo("GRAFO DE FLUJO (OPTIMIZADO)");
+
+                // --- VERIFICACIÓN CON INTÉRPRETE DE CUÁDRUPLOS ---
+                Scanner scCuad = new Scanner(System.in);
+                InterpreteCuadruplos interpCuad = new InterpreteCuadruplos();
+                InterpreteCuadruplos.ResultadoEjecucion resOrig =
+                        interpCuad.ejecutar(cuadOriginales, symTable, null, scCuad);
+                InterpreteCuadruplos.ResultadoEjecucion resOpt =
+                        interpCuad.ejecutar(cuadOptimizados, symTable, resOrig.entradasUsadas, scCuad);
+
+                InterpreteCuadruplos.imprimirReporteComparativo(
+                        cuadOriginales, cuadOptimizados, cfgOriginal, cfgOptimizado, resOrig, resOpt);
                 // ----------------------------------------
 
                 System.out.println("--------------------------------------");

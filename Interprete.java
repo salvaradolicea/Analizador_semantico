@@ -90,6 +90,13 @@ public class Interprete {
             expr.setValorEvaluado(memVal);
             return memVal;
         }
+        // 4.5 Operador unario '-'
+        if (val.equals("uminus")) {
+            Object operando = evaluar(expr.getHijos().get(0));
+            int resultado = -(Integer) operando;
+            expr.setValorEvaluado(resultado);
+            return resultado;
+        }
 
         // 5. Operaciones Aritméticas y Lógicas
         if (val.equals("+") || val.equals("-") || val.equals("*") || val.equals("/") || 

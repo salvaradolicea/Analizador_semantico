@@ -70,6 +70,12 @@ public class GeneradorCodigoIntermedio {
                 String varLeer = nodo.getHijos().get(0).getValor();
                 cuadruplos.add(new Cuadruplo("read", null, null, varLeer));
                 return null;
+            
+            case "uminus":
+                String argU = procesar(nodo.getHijos().get(0));
+                String tempU = nuevoTemp();
+                cuadruplos.add(new Cuadruplo("uminus", argU, null, tempU));
+                return tempU;
                 
             case "+": 
             case "-": 
@@ -116,6 +122,31 @@ public class GeneradorCodigoIntermedio {
         System.out.println(String.format("%-10s | %-10s | %-10s | %-10s", "OP", "ARG1", "ARG2", "RES"));
         System.out.println("-------------------------------------------------");
         for (Cuadruplo c : cuadruplos) {
+            System.out.println(c.toString());
+        }
+        System.out.println("-------------------------------------------------\n");
+    }
+    public List<Cuadruplo> getCuadruplos() {
+        return cuadruplos;
+    }
+
+    public static void imprimirCodigoTresDirecciones(String titulo, List<Cuadruplo> lista) {
+        System.out.println("\n--- " + titulo + " ---");
+        if (lista.isEmpty()) {
+            System.out.println("(Sin instrucciones)");
+        } else {
+            for (Cuadruplo c : lista) {
+                System.out.println(c.aTresDirecciones());
+            }
+        }
+        System.out.println("----------------------------------");
+    }
+
+    public static void imprimirCuadruplos(String titulo, List<Cuadruplo> lista) {
+        System.out.println("\n--- " + titulo + " ---");
+        System.out.println(String.format("%-10s | %-10s | %-10s | %-10s", "OP", "ARG1", "ARG2", "RES"));
+        System.out.println("-------------------------------------------------");
+        for (Cuadruplo c : lista) {
             System.out.println(c.toString());
         }
         System.out.println("-------------------------------------------------\n");

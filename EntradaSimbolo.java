@@ -16,7 +16,6 @@ public class EntradaSimbolo {
         this.referencia = referencia;
         this.linea = linea;
     }
-
     public int getNumero() { return numero; }
     public String getNombre() { return nombre; }
     public String getTipo() { return tipo; }

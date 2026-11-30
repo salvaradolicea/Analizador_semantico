@@ -1,10 +1,9 @@
 pf2025
 decl
-int a, b, c;
+    int x, y, z;
 inicio
-    b := 5;
-    c := 2;
-    a := b * c + b * c;
-    impcad("Resultado de expresion compleja:");
-    impdig(a);
+    leerdig(y);
+    leerdig(z);
+    x := 4 * (y - z) - 5 / (z - y) + (y - z);
+    impdig(x);
 end

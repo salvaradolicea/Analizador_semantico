@@ -1,0 +1,17 @@
+--- CÓDIGO OBJETO (ALGORITMO 8.5, AHO) ---
+READ y
+READ z
+LD R0, y
+LD R1, z
+SUB R0, R0, R1
+MUL R2, R0, #4
+ST t1, R0
+LD R0, y
+SUB R1, R1, R0
+LD R0, #5
+DIV R0, R0, R1
+SUB R2, R2, R0
+LD R0, t1
+ADD R2, R2, R0
+OUT R2
+------------------------------------------

@@ -2,21 +2,38 @@
 ==================== TABLA DE COSTOS (AHO PÁG. 515) ====================
 INSTRUCCIÓN            | DESARROLLO           | COSTO  | DESCRIPCIÓN
 ---------------------------------------------------------------------------------------------------------
-READ y                 | y = entrada          | 2      | Lee un valor de entrada y lo almacena en memoria (y).
-READ z                 | z = entrada          | 2      | Lee un valor de entrada y lo almacena en memoria (z).
-LD R0, y               | R0 = y               | 2      | Asigna el valor de memoria (y) a R0.
-LD R1, z               | R1 = z               | 2      | Asigna el valor de memoria (z) a R1.
-SUB R0, R0, R1         | R0 = R0 - R1         | 1      | Resta R0 y R1, sin uso de memoria adicional.
-MUL R2, R0, #4         | R2 = R0 * #4         | 2      | Multiplica R0 con la constante #4.
-ST t1, R0              | t1 = R0              | 2      | Almacena 't1' en memoria al liberar el registro R0.
-LD R0, y               | R0 = y               | 2      | Asigna el valor de memoria (y) a R0.
-SUB R1, R1, R0         | R1 = R1 - R0         | 1      | Resta R1 y R0, sin uso de memoria adicional.
-LD R0, #5              | R0 = #5              | 2      | Carga la constante #5 en el registro R0.
-DIV R0, R0, R1         | R0 = R0 / R1         | 1      | Divide R0 y R1, sin uso de memoria adicional.
-SUB R2, R2, R0         | R2 = R2 - R0         | 1      | Resta R2 y R0, sin uso de memoria adicional.
-LD R0, t1              | R0 = t1              | 2      | Asigna el valor de memoria (t1) a R0.
-ADD R2, R2, R0         | R2 = R2 + R0         | 1      | Suma R2 y R0, sin uso de memoria adicional.
-OUT R2                 | salida = R2          | 1      | Imprime el valor contenido en el registro R2 sin acceso a memoria.
+OUT "Calculadora de Promedio Simple" | salida = "Calculadora de Promedio Simple" | 2      | Imprime directamente la constante "Calculadora de Promedio Simple".
+OUT "Cuantas calificaciones deseas promediar" | salida = "Cuantas calificaciones deseas promediar" | 2      | Imprime directamente la constante "Cuantas calificaciones deseas promediar".
+READ n                 | n = entrada          | 2      | Lee un valor de entrada y lo almacena en memoria (n).
+LD R0, #0              | R0 = #0              | 2      | Carga la constante #0 en R0 para 'suma'.
+LD R1, #0              | R1 = #0              | 2      | Carga la constante #0 en R1 para 'i'.
+LD R2, n               | R2 = n               | 2      | Asigna el valor de memoria (n) a R2.
+SGT R2, R2, #0         | R2 = R2 > #0         | 2      | Compara mayor que entre R2 con la constante #0.
+ST suma, R0            | suma = R0            | 2      | Almacena el resultado de una operación en la memoria (suma).
+ST i, R1               | i = R1               | 2      | Almacena el resultado de una operación en la memoria (i).
+BEQZ R2, L1            | si R2 == 0 -> L1     | 2      | Salta a L1 si la condición en R2 es falsa.
+L2:                    | Etiqueta L2          | 0      | Marca destino de salto en el flujo de control.
+LD R0, i               | R0 = i               | 2      | Asigna el valor de memoria (i) a R0.
+LD R1, n               | R1 = n               | 2      | Asigna el valor de memoria (n) a R1.
+SLT R0, R0, R1         | R0 = R0 < R1         | 1      | Compara menor que entre R0 y R1, sin uso de memoria adicional.
+BEQZ R0, L3            | si R0 == 0 -> L3     | 2      | Salta a L3 si la condición en R0 es falsa.
+OUT "Ingresa una calificacion" | salida = "Ingresa una calificacion" | 2      | Imprime directamente la constante "Ingresa una calificacion".
+READ calif             | calif = entrada      | 2      | Lee un valor de entrada y lo almacena en memoria (calif).
+LD R0, suma            | R0 = suma            | 2      | Asigna el valor de memoria (suma) a R0.
+LD R1, calif           | R1 = calif           | 2      | Asigna el valor de memoria (calif) a R1.
+ADD R0, R0, R1         | R0 = R0 + R1         | 1      | Suma R0 y R1, sin uso de memoria adicional.
+LD R2, i               | R2 = i               | 2      | Asigna el valor de memoria (i) a R2.
+ADD R2, R2, #1         | R2 = R2 + #1         | 2      | Suma R2 con la constante #1.
+ST suma, R0            | suma = R0            | 2      | Almacena el resultado de una operación en la memoria (suma).
+ST i, R2               | i = R2               | 2      | Almacena el resultado de una operación en la memoria (i).
+BR L2                  | PC = L2              | 2      | Salto incondicional hacia la etiqueta L2.
+L3:                    | Etiqueta L3          | 0      | Marca destino de salto en el flujo de control.
+LD R0, suma            | R0 = suma            | 2      | Asigna el valor de memoria (suma) a R0.
+LD R1, n               | R1 = n               | 2      | Asigna el valor de memoria (n) a R1.
+MUL R0, R0, R1         | R0 = R0 * R1         | 1      | Multiplica R0 y R1, sin uso de memoria adicional.
+OUT "El promedio es"   | salida = "El promedio es" | 2      | Imprime directamente la constante "El promedio es".
+OUT R0                 | salida = R0          | 1      | Imprime el valor contenido en el registro R0 sin acceso a memoria.
+L1:                    | Etiqueta L1          | 0      | Marca destino de salto en el flujo de control.
 ---------------------------------------------------------------------------------------------------------
-Costo total            | 15 instrucciones     | 24     | Suma acumulada de costos del código objeto generado.
+Costo total            | 32 instrucciones     | 54     | Suma acumulada de costos del código objeto generado.
 =========================================================================================================

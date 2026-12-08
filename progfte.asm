@@ -20,10 +20,18 @@ INCLUDE libmarco.inc
     str_false  DB 'falso$'
     str_empty  DB '$'
 
+    ; Literales de cadena del programa fuente
+    str_1 DB 'Calculadora de Promedio Simple', '$'
+    str_2 DB 'Cuantas calificaciones deseas promediar', '$'
+    str_3 DB 'Ingresa una calificacion', '$'
+    str_4 DB 'El promedio es', '$'
+
     ; Variables de usuario
-    v_x DW 0
-    v_y DW 0
-    v_z DW 0
+    v_suma DW 0
+    v_prom DW 0
+    v_i DW 0
+    v_calif DW 0
+    v_n DW 0
 
     ; Variables temporales
     tmp_t1 DW 0
@@ -31,7 +39,6 @@ INCLUDE libmarco.inc
     tmp_t3 DW 0
     tmp_t4 DW 0
     tmp_t5 DW 0
-    tmp_t7 DW 0
 
 .CODE
 MAIN PROC
@@ -55,53 +62,111 @@ MAIN PROC
     INT 21h
     SALTO_LINEA
 
-    ; read y
+    ; print "Calculadora de Promedio Simple"
+    LEA DX, str_1
+    MOV AH, 09h
+    INT 21h
+    SALTO_LINEA
+    ; print "Cuantas calificaciones deseas promediar"
+    LEA DX, str_2
+    MOV AH, 09h
+    INT 21h
+    SALTO_LINEA
+    ; read n
     MOV AH, 09h
     LEA DX, msg_prompt
     INT 21h
     CALL LEER_ENTERO
-    MOV v_y, AX
-    ; read z
-    MOV AH, 09h
-    LEA DX, msg_prompt
-    INT 21h
-    CALL LEER_ENTERO
-    MOV v_z, AX
-    ; t1 = y - z
-    MOV AX, v_y
-    MOV BX, v_z
-    SUB AX, BX
+    MOV v_n, AX
+    ; suma = 0
+    MOV AX, 0
+    MOV v_suma, AX
+    ; i = 0
+    MOV AX, 0
+    MOV v_i, AX
+    ; t1 = n > 0
+    MOV AX, v_n
+    MOV BX, 0
+    CMP AX, BX
+    JG CMP_T_1
+    MOV AX, 0
+    JMP CMP_E_1
+CMP_T_1:
+    MOV AX, 1
+CMP_E_1:
     MOV tmp_t1, AX
-    ; t2 = 4 * t1
-    MOV AX, 4
-    MOV BX, tmp_t1
-    IMUL BX
+    ; ifFalse t1 goto L1
+    MOV AX, tmp_t1
+    CMP AX, 0
+    JNE SKIP_2
+    JMP ETQ_L1
+SKIP_2:
+    ; L2:
+ETQ_L2:
+    ; t2 = i < n
+    MOV AX, v_i
+    MOV BX, v_n
+    CMP AX, BX
+    JL CMP_T_3
+    MOV AX, 0
+    JMP CMP_E_3
+CMP_T_3:
+    MOV AX, 1
+CMP_E_3:
     MOV tmp_t2, AX
-    ; t3 = z - y
-    MOV AX, v_z
-    MOV BX, v_y
-    SUB AX, BX
-    MOV tmp_t3, AX
-    ; t4 = 5 / t3
-    MOV AX, 5
-    CWD
-    MOV BX, tmp_t3
-    IDIV BX
-    MOV tmp_t4, AX
-    ; t5 = t2 - t4
+    ; ifFalse t2 goto L3
     MOV AX, tmp_t2
-    MOV BX, tmp_t4
-    SUB AX, BX
-    MOV tmp_t5, AX
-    ; t7 = t5 + t1
-    MOV AX, tmp_t5
-    MOV BX, tmp_t1
+    CMP AX, 0
+    JNE SKIP_4
+    JMP ETQ_L3
+SKIP_4:
+    ; print "Ingresa una calificacion"
+    LEA DX, str_3
+    MOV AH, 09h
+    INT 21h
+    SALTO_LINEA
+    ; read calif
+    MOV AH, 09h
+    LEA DX, msg_prompt
+    INT 21h
+    CALL LEER_ENTERO
+    MOV v_calif, AX
+    ; t3 = suma + calif
+    MOV AX, v_suma
+    MOV BX, v_calif
     ADD AX, BX
-    MOV tmp_t7, AX
-    ; print t7
-    MOV AX, tmp_t7
+    MOV tmp_t3, AX
+    ; suma = t3
+    MOV AX, tmp_t3
+    MOV v_suma, AX
+    ; t4 = i + 1
+    MOV AX, v_i
+    MOV BX, 1
+    ADD AX, BX
+    MOV tmp_t4, AX
+    ; i = t4
+    MOV AX, tmp_t4
+    MOV v_i, AX
+    ; goto L2
+    JMP ETQ_L2
+    ; L3:
+ETQ_L3:
+    ; t5 = suma * n
+    MOV AX, v_suma
+    MOV BX, v_n
+    IMUL BX
+    MOV tmp_t5, AX
+    ; print "El promedio es"
+    LEA DX, str_4
+    MOV AH, 09h
+    INT 21h
+    SALTO_LINEA
+    ; print t5
+    MOV AX, tmp_t5
     CALL IMPRIMIR_ENTERO
     SALTO_LINEA
+    ; L1:
+ETQ_L1:
 
     ; --- FIN DEL PROGRAMA ---
     MOV AH, 09h

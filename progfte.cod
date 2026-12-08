@@ -1,17 +1,34 @@
 --- CÓDIGO OBJETO (ALGORITMO 8.5, AHO) ---
-READ y
-READ z
-LD R0, y
-LD R1, z
-SUB R0, R0, R1
-MUL R2, R0, #4
-ST t1, R0
-LD R0, y
-SUB R1, R1, R0
-LD R0, #5
-DIV R0, R0, R1
-SUB R2, R2, R0
-LD R0, t1
-ADD R2, R2, R0
-OUT R2
+OUT "Calculadora de Promedio Simple"
+OUT "Cuantas calificaciones deseas promediar"
+READ n
+LD R0, #0
+LD R1, #0
+LD R2, n
+SGT R2, R2, #0
+ST suma, R0
+ST i, R1
+BEQZ R2, L1
+L2:
+LD R0, i
+LD R1, n
+SLT R0, R0, R1
+BEQZ R0, L3
+OUT "Ingresa una calificacion"
+READ calif
+LD R0, suma
+LD R1, calif
+ADD R0, R0, R1
+LD R2, i
+ADD R2, R2, #1
+ST suma, R0
+ST i, R2
+BR L2
+L3:
+LD R0, suma
+LD R1, n
+MUL R0, R0, R1
+OUT "El promedio es"
+OUT R0
+L1:
 ------------------------------------------
